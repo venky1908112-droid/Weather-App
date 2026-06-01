@@ -4,16 +4,13 @@ A simple Python application that fetches real-time weather information for any c
 
 ## Features
 
-* Fetch current weather details for any city.
-* Displays:
-
-  * City and Country
-  * Weather Condition
-  * Temperature
-  * Feels Like Temperature
-  * Humidity
-  * Wind Speed
-* Simple command-line interface.
+* Fetch current weather details for any city
+* Display city and country
+* Show weather condition
+* Temperature and feels-like temperature
+* Humidity
+* Wind speed
+* Simple command-line interface
 
 ## Requirements
 
@@ -29,7 +26,8 @@ pip install requests
 ## Setup
 
 1. Get a free API key from OpenWeatherMap.
-2. Replace the API key in the code:
+2. Open `weather.py`.
+3. Replace the placeholder API key with your own:
 
 ```python
 api_key = "YOUR_API_KEY"
@@ -37,7 +35,7 @@ api_key = "YOUR_API_KEY"
 
 ## Usage
 
-Run the program:
+Run the application:
 
 ```bash
 python weather.py
@@ -49,7 +47,7 @@ Enter a city name when prompted:
 Enter City to fetch Weather info: Hyderabad
 ```
 
-Example Output:
+## Example Output
 
 ```text
 City       : Hyderabad, IN
@@ -67,33 +65,6 @@ weather-app/
 │
 ├── weather.py
 └── README.md
-```
-
-## Source Code
-
-```python
-import requests
-
-def get_weather(city):
-    url = "https://api.openweathermap.org/data/2.5/weather"
-    api_key = "YOUR_API_KEY"
-
-    params = {"q": city, "appid": api_key, "units": "metric"}
-    response = requests.get(url, params=params)
-    data = response.json()
-
-    if response.status_code == 200:
-        print(f"City       : {data['name']}, {data['sys']['country']}")
-        print(f"Condition  : {data['weather'][0]['description']}")
-        print(f"Temperature: {data['main']['temp']} °C")
-        print(f"Feels like : {data['main']['feels_like']} °C")
-        print(f"Humidity   : {data['main']['humidity']}%")
-        print(f"Wind Speed : {data['wind']['speed']} m/s")
-    else:
-        print("Error:", data.get("message", "Unable to fetch weather"))
-
-city = input("Enter City to fetch Weather info: ")
-get_weather(city)
 ```
 
 ## Error Handling
